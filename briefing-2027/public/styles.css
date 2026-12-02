@@ -171,7 +171,7 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 420px) { .hero__cta { flex-direction: column; width: min(320px, 100%); } .hero__cta .btn { width: 100%; } }
 .hero__notes { margin: 6px auto 0; max-width: 620px; display: flex; flex-direction: column; gap: 5px; font-size: clamp(14.5px, 1.9vw, 16.5px); line-height: 1.55; color: var(--ink); text-wrap: pretty; }
 .hero__notes span { display: block; }
-.hero__notes b { font-weight: 700; color: #e4d0a0; }
+.hero__notes b { font-weight: 600; color: inherit; }
 .skip {
   position: absolute;
   right: 20px;
