@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=panchang@500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/styles.css?v=29" />
+  <link rel="stylesheet" href="/styles.css?v=31" />
 </head>
 <body class="is-intro">
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -65,15 +65,16 @@
       <p class="section-label hero__invite" data-step="1"><span>INVITATION</span></p>
       <h1 class="hero__title">
         <span class="hero__logo brand" data-step="2">K-TECH PIONEERS</span>
-        <span class="hero__event" data-step="3" id="heroTitle">PRE-DEMO DAY</span>
+        <span class="hero__event" data-step="3" id="heroTitle">사업설명회</span>
       </h1>
-      <p class="hero__tagline" data-step="4" id="heroTagline"></p>
+      <p class="hero__lead" data-step="4" id="heroInvitation"></p>
     </div>
 
     <div class="hero__bottom" data-step="5">
       <div class="hero__when">
         <strong id="heroDate"></strong>
         <span id="heroVenue"></span>
+        <span class="hero__addr" id="heroAddr"></span>
       </div>
       <div class="hero__cta">
         <a class="btn btn--primary" href="#rsvp">
@@ -94,25 +95,6 @@
   </header>
 
   <main>
-    <!-- ===== INFO ===== -->
-    <section class="info reveal" aria-label="행사 정보">
-      <div class="info__item">
-        <span class="label">DATE</span>
-        <strong id="infoDate"></strong>
-        <span class="sub" id="infoDateKo"></span>
-      </div>
-      <div class="info__item">
-        <span class="label">VENUE</span>
-        <strong id="infoVenue"></strong>
-        <span class="sub" id="infoVenueKo"></span>
-      </div>
-      <div class="info__item" id="infoDeadlineWrap">
-        <span class="label">RSVP DEADLINE</span>
-        <strong id="infoDeadline"></strong>
-        <span class="sub">참석 확정은 등록하신 이메일로 안내드립니다.</span>
-      </div>
-    </section>
-
     <!-- ===== TIMETABLE ===== -->
     <section class="timetable reveal" id="timetable" aria-labelledby="timetableTitle" hidden>
       <span class="section-label timetable__title" id="timetableTitle">Time table</span>
@@ -120,13 +102,6 @@
         <thead><tr id="ttHead"></tr></thead>
         <tbody id="ttBody"></tbody>
       </table>
-    </section>
-
-    <!-- ===== INVITATION LETTER ===== -->
-    <section class="letter reveal">
-      <span class="section-label">TO. OUR DISTINGUISHED GUESTS</span>
-      <p class="letter__body" id="invitation"></p>
-      <span class="letter__sign"><span class="brand">K-TECH PIONEERS</span> 운영사무국</span>
     </section>
 
     <!-- ===== 01 PROGRAM ===== -->
@@ -306,6 +281,6 @@
     </div>
   </div>
 
-  <script type="module" src="/app.js?v=20"></script>
+  <script type="module" src="/app.js?v=21"></script>
 </body>
 </html>

@@ -107,8 +107,9 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(56px, 10vh, 96px) 20px 40px;
+  justify-content: center;
+  gap: clamp(30px, 6vh, 64px);
+  padding: clamp(72px, 12vh, 120px) 20px clamp(48px, 8vh, 72px);
   overflow: hidden;
 }
 .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: -1; background: linear-gradient(transparent, #000); pointer-events: none; }
@@ -135,17 +136,27 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 .hero__title { margin: 0; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 2.4vw, 22px); }
 .hero__logo { display: block; font-size: clamp(16px, 5.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: 0.02em; white-space: nowrap; color: #fff; text-shadow: 0 0 30px rgba(224, 70, 63, 0.35); }
 .hero__event {
-  font-family: var(--brand);
-  font-weight: 700;
-  font-size: clamp(20px, 4.7vw, 40px);
-  letter-spacing: 0.01em;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(22px, 5vw, 44px);
+  letter-spacing: -0.01em;
   line-height: 1;
   background: linear-gradient(180deg, #fbf3e2 0%, #e7c98f 50%, #e0463f 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-.hero__tagline { margin: 22px 0 0; color: var(--ink-2); font-size: clamp(14px, 1.8vw, 17px); }
+.hero__lead {
+  margin: clamp(22px, 3vw, 30px) auto 0;
+  max-width: 600px;
+  color: var(--ink-2);
+  font-size: clamp(14px, 1.9vw, 17px);
+  line-height: 1.75;
+  text-wrap: pretty;
+  word-break: keep-all;
+}
+.hero__lead b { color: var(--ink); font-weight: 700; }
+.hero__addr { display: block; margin-top: 3px; font-size: clamp(12px, 1.4vw, 14px); font-weight: 500; color: var(--ink-3); }
 .hero__bottom {
   display: flex;
   flex-direction: column;
@@ -593,7 +604,7 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
   main > section { width: calc(100% - 32px); }
   .hero { padding: max(48px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom)); }
   .hero__invite { margin-bottom: 22px; }
-  .hero__tagline { margin-top: 16px; }
+  .hero__lead { margin-top: 18px; }
   .info { margin-top: 24px !important; }
   .timetable { margin-top: 56px !important; }
   .timetable th, .timetable td { padding: 20px 8px; }
@@ -833,7 +844,7 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 @media (prefers-reduced-motion: reduce) { .bokeh__dot { animation: none !important; opacity: calc(var(--o, 0.7) * 0.8) !important; } }
 /* 보케 위에서도 또렷하게 */
 /* 흰 로고·태그라인만 가독용 그림자. 그라데이션 '2027 사업설명회'는 원래대로 깨끗하게 둔다 */
-.hero__logo, .hero__tagline { text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.6); }
+.hero__logo, .hero__lead { text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.6); }
 
 .xmas { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .xmas__warm {

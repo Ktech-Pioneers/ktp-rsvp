@@ -8,19 +8,13 @@ const TBD = '추후 안내';
 /* ================= content from config ================= */
 function fill() {
   document.title = `${event.brand} ${event.title} · RSVP`;
-  $('#heroTitle').textContent = event.title;
-  $('#heroTagline').textContent = event.tagline;
+  $('#heroTitle').textContent = event.titleKo || event.title;
+  if ($('#heroInvitation')) $('#heroInvitation').innerHTML = event.invitation.join(' <br />');
   $('#heroDate').innerHTML = event.date
     ? `${event.date}${event.dateDay ? `<small>(${event.dateDay})</small>` : ''}${event.time ? ` ${event.time}` : ''}`
     : `DATE ${TBD}`;
   $('#heroVenue').textContent = event.venue || TBD;
-
-  $('#infoDate').textContent = event.infoDate || (event.date ? `${event.date} (${event.dateDay})` : TBD);
-  $('#infoDateKo').textContent = event.infoDateSub || [event.dateKo, event.time].filter(Boolean).join(' ');
-  $('#infoVenue').textContent = event.venue || TBD;
-  $('#infoVenueKo').textContent = [event.venueKo, event.address].filter(Boolean).join(' · ');
-  if (event.deadline) $('#infoDeadline').textContent = event.deadline;
-  else $('#infoDeadline').textContent = TBD;
+  if ($('#heroAddr')) $('#heroAddr').textContent = event.address || '';
 
   if (event.timetable?.rows?.length) {
     const tt = event.timetable;
@@ -41,8 +35,6 @@ function fill() {
       .join('');
     $('#timetable').hidden = false;
   }
-
-  $('#invitation').innerHTML = event.invitation.join(' <br />');
 
   // ABOUT 본문
   if (event.about?.length && $('#aboutBody')) {
