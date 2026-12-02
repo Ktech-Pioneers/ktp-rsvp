@@ -18,7 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=panchang@500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/styles.css?v=34" />
+  <link rel="stylesheet" href="/styles.css?v=36" />
 </head>
 <body class="is-intro">
   <canvas id="stars" aria-hidden="true"></canvas>
@@ -104,32 +104,29 @@
       </table>
     </section>
 
-    <!-- ===== 01 PROGRAM ===== -->
+    <!-- ===== 01 PROGRAM (타임테이블) ===== -->
     <section class="block reveal" id="program">
-      <div class="block__head">
+      <div class="block__head block__head--center">
         <span class="label">01 — Program</span>
         <h2>Program</h2>
         <p class="lead" id="programDate"></p>
       </div>
       <div class="block__body">
-        <ol class="timeline" id="timeline"></ol>
+        <div class="ptt-wrap">
+          <table class="ptt">
+            <thead><tr><th>시간</th><th>주요 일정</th><th>프로그램</th></tr></thead>
+            <tbody id="pttBody"></tbody>
+          </table>
+        </div>
+        <p class="ptt-gift">귀한 발걸음에 감사의 마음을 담아, 참석자분들을 위한 특별한 <b>GIFT</b>와 <b>LUCKY DRAW</b>를 준비하였습니다.</p>
         <p class="note" id="programNote"></p>
-      </div>
-    </section>
-
-    <!-- ===== 02 ON THE EVENING ===== -->
-    <section class="block reveal" id="evening">
-      <div class="block__head block__head--center">
-        <span class="label">02 — On the evening</span>
-        <h2>On the evening</h2>
-        <p class="lead">귀한 발걸음에 감사의 마음을 담아,<br />참석자분들을 위한 특별한 GIFT와 LUCKY DRAW를 준비하였습니다.</p>
       </div>
     </section>
 
     <!-- ===== RSVP FORM ===== -->
     <section class="rsvp reveal" id="rsvp">
       <div class="block__head block__head--center">
-        <span class="label">03 — RSVP</span>
+        <span class="label">02 — RSVP</span>
         <h2>Reserve your seat</h2>
         <p class="lead">아래 내용을 기입해 주세요. <b>참석 확정은 등록하신 이메일로 안내드립니다.</b></p>
       </div>
@@ -281,6 +278,6 @@
     </div>
   </div>
 
-  <script type="module" src="/app.js?v=23"></script>
+  <script type="module" src="/app.js?v=24"></script>
 </body>
 </html>

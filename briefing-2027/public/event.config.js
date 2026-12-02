@@ -27,7 +27,7 @@ export default {
   dateDay: 'WED',
   dateKo: '2026년 12월 23일(수)',
   time: '14:00 – 17:00',
-  venue: '서울신라호텔 오키드룸',
+  venue: '서울 신라호텔 오키드룸',
   venueKo: '',
   address: '서울특별시 중구 동호로 249 (주차 가능)',
   deadline: '', // 예: '2026년 12월 19일(금)'. 비워두면 "추후 안내".

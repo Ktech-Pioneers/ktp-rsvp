@@ -42,17 +42,15 @@ function fill() {
   }
   // PROGRAM 타임라인
   if (event.programDate && $('#programDate')) $('#programDate').textContent = event.programDate;
-  if (event.program?.length && $('#timeline')) {
-    $('#timeline').innerHTML = event.program
+  if (event.program?.length && $('#pttBody')) {
+    $('#pttBody').innerHTML = event.program
       .map(
         (p) =>
-          `<li><time>${p.time}</time><strong>${p.ko}</strong>${
-            p.clock ? `<span class="tl-clock">${p.clock}</span>` : ''
-          }${
-            p.en ? `<span class="en">${p.en}</span>` : ''
-          }${
-            p.items?.length ? `<ul class="tl-items">${p.items.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''
-          }${p.note ? `<span class="tl-note">${p.note}</span>` : ''}</li>`
+          `<tr><td class="ptt-time">${p.clock || ''}</td>` +
+          `<td class="ptt-title"><span class="ptt-slot">${p.time}</span>${p.ko}</td>` +
+          `<td class="ptt-desc">${(p.items || []).map((it) => `<span>${it}</span>`).join('')}${
+            p.note ? `<span class="ptt-tnote">${p.note}</span>` : ''
+          }</td></tr>`
       )
       .join('');
   }
