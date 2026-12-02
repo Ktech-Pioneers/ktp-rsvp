@@ -249,7 +249,7 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 
 /* timeline — stepped light trail like the key visual */
 .timeline { list-style: none; margin: 0 0 18px; padding: 0; position: relative; }
-/* 세로선 = 어두운 트랙(::before, 항상) + 스크롤 따라 차오르며 환하게 빛나는 라인(::after) */
+/* 세로선 = 어두운 트랙(::before) + 항상 꽉 찬 빛 라인에 빛이 위→아래로 흐른다(::after) */
 .timeline::before, .timeline::after {
   content: '';
   position: absolute;
@@ -257,27 +257,55 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
   top: 10px;
   bottom: 10px;
   width: 2px;
-  transform-origin: top;
+  border-radius: 2px;
 }
-.timeline::before { background: linear-gradient(180deg, rgba(201, 168, 106, 0.2), rgba(224, 70, 63, 0.12)); }
+.timeline::before { background: linear-gradient(180deg, rgba(201, 168, 106, 0.22), rgba(224, 70, 63, 0.14)); }
 .timeline::after {
-  background: linear-gradient(180deg, var(--blue), var(--violet-2));
-  box-shadow: 0 0 10px rgba(201, 168, 106, 0.9), 0 0 24px rgba(224, 70, 63, 0.55);
-  /* app.js가 스크롤 진행도(--fill 0~1)로 위에서 아래로 차오르며 밝게 한다 */
-  transform: scaleY(var(--fill, 0));
-  opacity: calc(0.28 + var(--fill, 0) * 0.72);
+  background:
+    linear-gradient(180deg, rgba(255, 246, 224, 0) 0%, rgba(255, 246, 224, 0.95) 50%, rgba(255, 246, 224, 0) 100%) 0 -48px / 100% 48px no-repeat,
+    linear-gradient(180deg, var(--blue), var(--violet-2));
+  box-shadow: 0 0 10px rgba(201, 168, 106, 0.85), 0 0 22px rgba(224, 70, 63, 0.5);
+  animation: line-flow 3s linear infinite;
+}
+@keyframes line-flow {
+  0% { background-position: 0 -48px, 0 0; }
+  100% { background-position: 0 calc(100% + 48px), 0 0; }
 }
 .timeline > li { position: relative; padding: 0 0 30px 40px; }
+/* 빛나는 원(맥동) */
 .timeline > li::before {
   content: '';
   position: absolute;
-  left: 2px;
+  left: 1px;
   top: 6px;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.25), 0 0 18px 4px rgba(201, 168, 106, 0.8);
+  background: radial-gradient(circle at 50% 38%, #fff 0%, #ffe7bd 45%, #e0463f 100%);
+  box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.2), 0 0 16px 3px rgba(224, 70, 63, 0.6), 0 0 30px 8px rgba(201, 168, 106, 0.45);
+  animation: dot-pulse 2.8s ease-in-out infinite;
+  z-index: 1;
+}
+/* 퍼지는 빛 고리 */
+.timeline > li::after {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 106, 0.7);
+  animation: dot-ring 2.8s ease-out infinite;
+}
+.timeline > li:nth-child(2)::before, .timeline > li:nth-child(2)::after { animation-delay: 1.4s; }
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.16), 0 0 13px 2px rgba(224, 70, 63, 0.5), 0 0 24px 6px rgba(201, 168, 106, 0.38); }
+  50% { box-shadow: 0 0 0 5px rgba(201, 168, 106, 0.26), 0 0 22px 5px rgba(224, 70, 63, 0.8), 0 0 38px 11px rgba(201, 168, 106, 0.6); }
+}
+@keyframes dot-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  70%, 100% { transform: scale(2.8); opacity: 0; }
 }
 .timeline time {
   display: inline-block;
@@ -793,7 +821,11 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
   animation: bokeh-glow var(--t, 12s) ease-in-out var(--d, 0s) infinite,
     bokeh-drift calc(var(--t, 12s) * 1.7) ease-in-out var(--d, 0s) infinite alternate;
 }
-@keyframes bokeh-glow { 0%, 100% { opacity: calc(var(--o, 0.8) * 0.5); } 50% { opacity: var(--o, 0.8); } }
+/* 두들처럼 또렷하게 반짝이며 숨 쉬듯 커졌다 작아진다 */
+@keyframes bokeh-glow {
+  0%, 100% { opacity: calc(var(--o, 0.8) * 0.32); transform: scale(0.88); }
+  50% { opacity: var(--o, 0.8); transform: scale(1.08); }
+}
 @keyframes bokeh-drift { from { translate: 0 0; } to { translate: var(--dx, 8px) var(--dy, -12px); } }
 @media (prefers-reduced-motion: reduce) { .bokeh__dot { animation: none !important; opacity: calc(var(--o, 0.7) * 0.8) !important; } }
 /* 보케 위에서도 또렷하게 */
