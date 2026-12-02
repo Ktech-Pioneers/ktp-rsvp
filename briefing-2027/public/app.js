@@ -48,7 +48,7 @@ function fill() {
         (p) =>
           `<tr><td class="ptt-time">${p.clock || ''}</td>` +
           `<td class="ptt-title"><span class="ptt-slot">${p.time}</span>${p.ko}</td>` +
-          `<td class="ptt-desc">${(p.items || []).map((it) => `<span>${it}</span>`).join('')}${
+          `<td class="ptt-desc">${(p.items || []).map((it) => `<span>- ${it}</span>`).join('')}${
             p.note ? `<span class="ptt-tnote">${p.note}</span>` : ''
           }</td></tr>`
       )
