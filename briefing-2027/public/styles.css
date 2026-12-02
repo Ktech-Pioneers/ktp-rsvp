@@ -156,6 +156,8 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 .hero__when strong { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 4vw, 34px); letter-spacing: 0.02em; }
 .hero__when strong small { font-size: 0.55em; margin-left: 4px; color: var(--ink-2); }
 .hero__when span { display: block; margin-top: 6px; font-size: clamp(15px, 2vw, 19px); font-weight: 600; color: var(--ink-2); }
+.hero__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+@media (max-width: 420px) { .hero__cta { flex-direction: column; width: min(320px, 100%); } .hero__cta .btn { width: 100%; } }
 .skip {
   position: absolute;
   right: 20px;
@@ -259,10 +261,10 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .timeline::after {
   background: linear-gradient(180deg, var(--blue), var(--violet-2));
   box-shadow: 0 0 10px rgba(201, 168, 106, 0.9), 0 0 24px rgba(224, 70, 63, 0.55);
-  transform: scaleY(0);
-  transition: transform 1.2s var(--ease);
+  /* app.js가 스크롤 진행도(--fill 0~1)로 위에서 아래로 차오르며 밝게 한다 */
+  transform: scaleY(var(--fill, 0));
+  opacity: calc(0.28 + var(--fill, 0) * 0.72);
 }
-.is-in .timeline::after { transform: scaleY(1); } /* 폴백(view 미지원) */
 .timeline li { position: relative; padding: 0 0 30px 40px; }
 .timeline li::before {
   content: '';
@@ -765,33 +767,36 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 /* 축제 보케(빛망울) — 오늘의 구글 두들 느낌. 콘텐츠(z2) 뒤에서 크고 밝게 떠다니며 반짝인다 */
 .bokeh { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 /* 가운데(워드마크 자리)는 살짝 어둡게 깔아 글자 대비 확보, 가장자리 보케는 밝게 */
+/* 가운데(워드마크 자리)만 살짝 눌러 글자 대비 확보, 가장자리 보케는 밝게 */
 .bokeh::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(58% 42% at 50% 46%, rgba(10, 6, 6, 0.6), transparent 72%);
+  background: radial-gradient(62% 48% at 50% 40%, rgba(6, 4, 4, 0.82), rgba(6, 4, 4, 0.34) 52%, transparent 76%);
 }
 .bokeh__dot {
-  --size: calc(var(--s) * 1.45);
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: var(--size);
-  height: var(--size);
-  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
   border-radius: 50%;
   /* 밝은 코어 → 색 → 투명. 두들의 defocus 빛망울 질감 */
-  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 26%, transparent 70%);
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c) 80%, #fff) 0%, var(--c) 30%, transparent 70%);
   opacity: 0;
-  filter: blur(1px);
+  filter: blur(var(--blur, 2px));
 }
 .is-ready .bokeh__dot {
   animation: bokeh-glow var(--t, 12s) ease-in-out var(--d, 0s) infinite,
     bokeh-drift calc(var(--t, 12s) * 1.7) ease-in-out var(--d, 0s) infinite alternate;
 }
-@keyframes bokeh-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.82; } }
+@keyframes bokeh-glow { 0%, 100% { opacity: calc(var(--o, 0.8) * 0.5); } 50% { opacity: var(--o, 0.8); } }
 @keyframes bokeh-drift { from { translate: 0 0; } to { translate: var(--dx, 8px) var(--dy, -12px); } }
-@media (prefers-reduced-motion: reduce) { .bokeh__dot { animation: none !important; opacity: 0.55 !important; } }
+@media (prefers-reduced-motion: reduce) { .bokeh__dot { animation: none !important; opacity: calc(var(--o, 0.7) * 0.8) !important; } }
+/* 보케 위에서도 또렷하게 */
+/* 흰 로고·태그라인만 가독용 그림자. 그라데이션 '2027 사업설명회'는 원래대로 깨끗하게 둔다 */
+.hero__logo, .hero__tagline { text-shadow: 0 2px 22px rgba(0, 0, 0, 0.72), 0 1px 4px rgba(0, 0, 0, 0.6); }
 
 .xmas { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .xmas__warm {
@@ -865,49 +870,12 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 .pill__val .rb { color: var(--violet-2); }
 @media (max-width: 760px) { .onday__grid { grid-template-columns: 1fr; } }
 
-/* ---------- 스크롤 리빌 (타임라인 · On the evening 카드) ---------- */
-/* 폴백: view() 미지원 브라우저는 is-in 토글 + 스태거로 한 번 올라온다 */
-.timeline li, .pill { opacity: 0; translate: 0 26px; transition: opacity 0.7s var(--ease), translate 0.7s var(--ease); }
-.is-in .timeline li, .is-in .pill { opacity: 1; translate: 0 0; }
-.is-in .timeline li:nth-child(1), .is-in .pill:nth-child(1) { transition-delay: 0.1s; }
-.is-in .timeline li:nth-child(2), .is-in .pill:nth-child(2) { transition-delay: 0.24s; }
-.is-in .timeline li:nth-child(3), .is-in .pill:nth-child(3) { transition-delay: 0.38s; }
-
-/* 토스식 스크롤 스크럽: 지원 브라우저는 스크롤에 물려 인·아웃을 연속 재생(역스크롤 되감김) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes scrub-in-out {
-      entry 0% { opacity: 0; translate: 0 70px; }
-      entry 100%, exit 0% { opacity: 1; translate: 0 0; }
-      exit 100% { opacity: 0; translate: 0 -46px; }
-    }
-    /* 타임라인 항목: 들어올 때 아래→제자리로 떠오르고, 윗쪽으로 빠질 때 다시 올라가며 사라진다 */
-    .timeline li {
-      opacity: 0;
-      animation: scrub-in-out linear both;
-      animation-timeline: view();
-      transition: none;
-    }
-    /* 빛 라인: 스크롤에 따라 위에서 아래로 차오르며 점점 환해지고, 역스크롤로 줄며 어두워진다 */
-    @keyframes line-scrub {
-      entry 0% { transform: scaleY(0); opacity: 0.35; }
-      entry 100%, exit 0% { transform: scaleY(1); opacity: 1; }
-      exit 100% { transform: scaleY(0); opacity: 0.35; }
-    }
-    .timeline::after {
-      animation: line-scrub linear both;
-      animation-timeline: view();
-      transition: none;
-    }
-    /* On the evening 카드: 스크롤에 물려 떠오르고, 빠질 때 가라앉는다 */
-    .pill {
-      opacity: 0;
-      animation: scrub-in-out linear both;
-      animation-timeline: view();
-    }
-  }
-}
-/* 모션 최소화 설정: 리빌 끄고 항상 보이게(사라지지 않게) */
+/* ---------- 스크롤 스크럽 (타임라인 · On the evening 카드) ---------- */
+/* app.js(setupScrub)가 스크롤 진행도로 매 프레임 opacity·translate를 지정한다.
+   스크롤에 물려 떠오르고, 역스크롤하면 그대로 되감긴다(토스 느낌). */
+.timeline li, .pill { opacity: 0; translate: 0 46px; will-change: opacity, transform; }
+/* 모션 최소화 설정: 스크럽 끄고 항상 보이게 */
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .timeline li, .pill { opacity: 1 !important; transform: none !important; translate: none !important; animation: none !important; }
+  .reveal, .timeline li, .pill { opacity: 1 !important; transform: none !important; translate: none !important; }
+  .timeline::after { transform: scaleY(1) !important; opacity: 1 !important; }
 }

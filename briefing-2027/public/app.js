@@ -356,8 +356,75 @@ function runTweens(now) {
   }
 }
 
+/* ================= 축제 보케(빛망울) ================= */
+// 오늘의 구글 두들처럼 작고 선명한 빛망울을 촘촘하고 다채롭게 깐다. 작을수록 선명, 클수록 흐릿.
+function buildBokeh(el) {
+  if (!el) return;
+  const colors = [
+    '#e0463f', '#ff6b5a', '#c9a86a', '#e4d0a0', '#f2c14e', '#ffd76b',
+    '#4fae7a', '#36c08a', '#3fa6b5', '#4f8fe0', '#6b8fd6', '#c86bd0', '#e86aa6', '#e8974a',
+  ];
+  const n = reduced ? 28 : 54;
+  let seed = 20261202; // 매번 같은 배치
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  let html = '';
+  for (let i = 0; i < n; i++) {
+    const x = (rnd() * 100).toFixed(1);
+    const y = (rnd() * 100).toFixed(1);
+    const big = rnd();
+    const s = Math.round(14 + big * big * 130); // 대부분 작고 가끔 크게
+    const blur = (0.4 + (s / 150) * 5).toFixed(1); // 클수록 흐릿
+    const c = colors[Math.floor(rnd() * colors.length)];
+    const d = (rnd() * 9).toFixed(1);
+    const t = (8 + rnd() * 10).toFixed(1);
+    const dx = Math.round(rnd() * 28 - 14);
+    const dy = Math.round(rnd() * 28 - 14);
+    const o = (0.5 + rnd() * 0.45).toFixed(2); // 밝기 편차
+    html += `<span class="bokeh__dot" style="--x:${x}%;--y:${y}%;--s:${s}px;--c:${c};--d:${d}s;--t:${t}s;--dx:${dx}px;--dy:${dy}px;--blur:${blur}px;--o:${o}"></span>`;
+  }
+  el.innerHTML = html;
+}
+
+/* ================= 스크롤 스크럽 (타임라인 · 카드) ================= */
+// 스크롤 진행도에 물려 매 프레임 opacity·translate를 지정한다. 들어오면 떠오르고, 역스크롤하면 되감긴다.
+function setupScrub() {
+  if (reduced) return; // 모션 최소화면 CSS가 항상 보이게 둔다
+  const items = [...document.querySelectorAll('.timeline li, .pill')];
+  const timeline = $('.timeline');
+  if (!items.length && !timeline) return;
+  const smooth = (x) => x * x * (3 - 2 * x);
+  const clamp01 = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const h = innerHeight || 800;
+    for (const el of items) {
+      const r = el.getBoundingClientRect();
+      const e = smooth(clamp01((h * 0.92 - r.top) / (h * 0.52))); // 아래서 올라와 중앙 위에서 완전히 보임
+      el.style.opacity = e.toFixed(3);
+      el.style.translate = `0 ${((1 - e) * 46).toFixed(1)}px`;
+    }
+    if (timeline) {
+      const tr = timeline.getBoundingClientRect();
+      const f = clamp01((h * 0.7 - tr.top) / (tr.height * 0.85)); // 세로선이 위에서 아래로 차오른다
+      timeline.style.setProperty('--fill', f.toFixed(3));
+    }
+  }
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  update();
+}
+
 /* ================= boot ================= */
 fill();
+buildBokeh($('.bokeh'));
+setupScrub();
 const orb = createOrb($('#orb'));
 const stars = createStars($('#stars'));
 const warp = createWarp($('#warp'));
