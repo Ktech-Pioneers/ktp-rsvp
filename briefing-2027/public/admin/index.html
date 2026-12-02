@@ -107,16 +107,19 @@
       <h2>신청 정보 수정</h2>
       <p class="muted" id="editMeta"></p>
       <div class="grid">
-        <label>소속<input name="org" required /></label>
-        <label>성함<input name="name" required /></label>
-        <label>직책<input name="position" required /></label>
-        <label>휴대폰<input name="phone" required /></label>
+        <label>성명<input name="name" required /></label>
+        <label>기업명<input name="org" required /></label>
+        <label>소속/부서<input name="dept" /></label>
+        <label>직급/직책<input name="position" required /></label>
       </div>
-      <label>이메일<input name="email" type="email" required /></label>
-      <label id="sessionsField">희망 세션<div class="checks" id="sessionsBox"></div></label>
-      <label id="teamsField">관심 참가팀<div class="checks" id="teamsBox"></div></label>
-      <label id="matchingField">비즈니스 매칭 희망<div class="checks" id="matchingBox"></div></label>
-      <label>남기실 말씀<textarea name="message"></textarea></label>
+      <div class="grid">
+        <label>이메일<input name="email" type="email" required /></label>
+        <label>연락처<input name="phone" required /></label>
+      </div>
+      <label id="sessionsField">주요 담당 업무<div class="checks" id="sessionsBox"></div></label>
+      <label id="teamsField">관심 기술 분야<div class="checks" id="teamsBox"></div></label>
+      <label>발굴 중 기술/수요<textarea name="message"></textarea></label>
+      <label id="matchingField">수요기업 참여 관심<div class="checks" id="matchingBox"></div></label>
       <p class="err" id="editErr"></p>
       <div class="actions">
         <button type="button" id="editCancel">취소</button>
@@ -148,8 +151,8 @@
     }
 
     const cols = [
-      ['submittedAt', '제출일시'], ['org', '소속'], ['name', '성함'], ['position', '직책'],
-      ['phone', '휴대폰'], ['email', '이메일'], ['sessions', '희망 세션'], ['teams', '관심 참가팀'], ['matching', '비즈니스 매칭'], ['message', '남기실 말씀'],
+      ['submittedAt', '제출일시'], ['name', '성명'], ['org', '기업명'], ['dept', '소속/부서'], ['position', '직급/직책'],
+      ['email', '이메일'], ['phone', '연락처'], ['sessions', '주요 담당 업무'], ['teams', '관심 기술 분야'], ['message', '발굴 중 기술/수요'], ['matching', '수요기업 참여 관심'],
     ].filter(([k]) => (k !== 'sessions' || event.sessions.length) && (k !== 'teams' || event.askTeams) && (k !== 'matching' || event.matching?.length));
     const kst = (iso) => new Date(iso).toLocaleString('sv-SE', { timeZone: 'Asia/Seoul' }).slice(0, 16);
     const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -207,7 +210,7 @@
     function openEdit(r) {
       editing = r;
       const f = $('#editForm');
-      for (const k of ['org', 'name', 'position', 'phone', 'email', 'message']) f.elements[k].value = r[k] || '';
+      for (const k of ['org', 'dept', 'name', 'position', 'phone', 'email', 'message']) f.elements[k].value = r[k] || '';
       checks($('#sessionsBox'), 'sessions', event.sessions, r.sessions || []);
       checks($('#teamsBox'), 'teams', event.teams.map((t) => t.name), r.teams || []);
       $('#matchingBox').innerHTML = (event.matching || []).map((o) => `<label><input type="radio" name="matching" value="${esc(o)}" ${r.matching === o ? 'checked' : ''} />${esc(o)}</label>`).join('');
@@ -242,7 +245,7 @@
       e.preventDefault();
       const f = e.target, b = $('#editSave');
       const picked = (n) => [...f.querySelectorAll(`input[name="${n}"]:checked`)].map((x) => x.value);
-      const body = Object.fromEntries(['org', 'name', 'position', 'phone', 'email', 'message'].map((k) => [k, f.elements[k].value]));
+      const body = Object.fromEntries(['org', 'dept', 'name', 'position', 'phone', 'email', 'message'].map((k) => [k, f.elements[k].value]));
       body.sessions = picked('sessions'); body.teams = picked('teams'); body.matching = picked('matching')[0] || '';
       b.disabled = true; b.textContent = '저장 중…';
       try {

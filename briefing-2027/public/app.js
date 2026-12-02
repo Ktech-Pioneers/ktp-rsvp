@@ -514,6 +514,7 @@ function collect() {
   const fd = new FormData(form);
   return {
     org: fd.get('org'),
+    dept: fd.get('dept'),
     name: fd.get('name'),
     position: fd.get('position'),
     phone: fd.get('phone'),
@@ -529,13 +530,12 @@ function collect() {
 
 function validate(d) {
   const e = {};
-  if (!d.org.trim()) e.org = '소속을 입력해주세요.';
-  if (!d.name.trim()) e.name = '성함을 입력해주세요.';
-  if (!d.position.trim()) e.position = '직책을 입력해주세요.';
-  if (d.phone.replace(/\D/g, '').length < 9) e.phone = '휴대폰 번호를 확인해주세요.';
+  if (!d.name.trim()) e.name = '성명을 입력해주세요.';
+  if (!d.org.trim()) e.org = '기업명을 입력해주세요.';
+  if (!d.position.trim()) e.position = '직급/직책을 입력해주세요.';
+  if (d.phone.replace(/\D/g, '').length < 9) e.phone = '연락처를 확인해주세요.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) e.email = '이메일 주소를 확인해주세요.';
-  if (event.sessions.length && !d.sessions.length) e.sessions = '희망 세션을 선택해주세요.';
-  if (event.matching?.length && !d.matching) e.matching = '비즈니스 매칭 희망 여부를 선택해주세요.';
+  // 담당 업무·기술 분야·참여 관심은 선택 항목이라 필수 검증하지 않는다
   if (!d.consent) e.consent = '개인정보 수집·이용에 동의해주세요.';
   return e;
 }

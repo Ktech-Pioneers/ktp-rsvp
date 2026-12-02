@@ -189,58 +189,63 @@
         <fieldset class="group">
           <legend><span class="num">A</span>참석자 정보</legend>
           <div class="grid">
-            <label class="field field--wide">
-              <span class="field__label">소속 <em>*</em></span>
-              <input name="org" autocomplete="organization" placeholder="회사 / 기관명" required />
-              <span class="field__error" data-for="org"></span>
-            </label>
             <label class="field">
-              <span class="field__label">성함 <em>*</em></span>
+              <span class="field__label">성명 <em>*</em></span>
               <input name="name" autocomplete="name" placeholder="홍길동" required />
               <span class="field__error" data-for="name"></span>
             </label>
             <label class="field">
-              <span class="field__label">직책 <em>*</em></span>
-              <input name="position" autocomplete="organization-title" placeholder="팀장" required />
-              <span class="field__error" data-for="position"></span>
+              <span class="field__label">기업명 <em>*</em></span>
+              <input name="org" autocomplete="organization" placeholder="회사명" required />
+              <span class="field__error" data-for="org"></span>
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">소속 조직 / 부서명</span>
+              <input name="dept" autocomplete="off" placeholder="예: 전략기획팀" />
+              <span class="field__error" data-for="dept"></span>
             </label>
             <label class="field">
-              <span class="field__label">휴대폰 번호 <em>*</em></span>
-              <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
-              <span class="field__error" data-for="phone"></span>
+              <span class="field__label">직급 / 직책 <em>*</em></span>
+              <input name="position" autocomplete="organization-title" placeholder="팀장" required />
+              <span class="field__error" data-for="position"></span>
             </label>
             <label class="field">
               <span class="field__label">이메일 <em>*</em></span>
               <input name="email" type="email" autocomplete="email" placeholder="name@company.com" required />
               <span class="field__error" data-for="email"></span>
             </label>
+            <label class="field">
+              <span class="field__label">연락처 <em>*</em></span>
+              <input name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required />
+              <span class="field__error" data-for="phone"></span>
+            </label>
           </div>
         </fieldset>
 
         <fieldset class="group" id="sessionsGroup" hidden>
-          <legend><span class="num">B</span>희망 세션 <em>*</em></legend>
+          <legend><span class="num">B</span>소속 조직 내 주요 담당 업무 <small>(복수 선택 가능)</small></legend>
           <div class="options" id="sessions"></div>
           <span class="field__error" data-for="sessions"></span>
         </fieldset>
 
         <fieldset class="group" id="teamsGroup" hidden>
-          <legend><span class="num">B</span>관심 있는 참가팀을 선택해주세요. <small>(복수 선택 가능)</small></legend>
+          <legend><span class="num">C</span>관심 있는 기술 분야 <small>(복수 선택 가능)</small></legend>
           <p class="hint" id="teamsHint"></p>
           <div class="chips" id="teams"></div>
         </fieldset>
 
-        <fieldset class="group" id="matchingGroup" hidden>
-          <legend><span class="num">C</span>비즈니스 매칭 희망 여부를 선택해주세요. <em>*</em></legend>
-          <div class="options" id="matching"></div>
-          <span class="field__error" data-for="matching"></span>
+        <fieldset class="group">
+          <legend><span class="num">D</span>발굴 중인 기술 또는 협력 수요 <small>(선택)</small></legend>
+          <label class="field field--wide">
+            <span class="sr-only">발굴 중인 기술 또는 협력 수요</span>
+            <textarea name="message" rows="3" maxlength="1000" placeholder="현재 발굴 중인 기술·협력 수요가 있다면 자유롭게 적어주세요. (자사·프로그램 소개 웹사이트 등)"></textarea>
+          </label>
         </fieldset>
 
-        <fieldset class="group">
-          <legend><span class="num">C</span>남기실 말씀 <small>(선택)</small></legend>
-          <label class="field field--wide">
-            <span class="sr-only">남기실 말씀</span>
-            <textarea name="message" rows="3" maxlength="1000" placeholder="사무국에 전하실 내용이 있다면 적어주세요."></textarea>
-          </label>
+        <fieldset class="group" id="matchingGroup" hidden>
+          <legend><span class="num">E</span>2027년도 K-테크 파이오니어즈 수요기업 참여에 관심이 있으신가요? <small>(선택)</small></legend>
+          <div class="options" id="matching"></div>
+          <span class="field__error" data-for="matching"></span>
         </fieldset>
 
         <fieldset class="group">
@@ -325,6 +330,6 @@
     </div>
   </div>
 
-  <script type="module" src="/app.js?v=17"></script>
+  <script type="module" src="/app.js?v=18"></script>
 </body>
 </html>

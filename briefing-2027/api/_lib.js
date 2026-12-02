@@ -8,15 +8,16 @@ export const prefix = (eventId = event.id) => `responses/${eventId}/`;
 
 const ALL_COLUMNS = [
   { key: 'submittedAt', header: '제출일시', width: 20 },
-  { key: 'org', header: '소속', width: 24 },
-  { key: 'name', header: '성함', width: 12 },
-  { key: 'position', header: '직책', width: 16 },
-  { key: 'phone', header: '휴대폰 번호', width: 16 },
+  { key: 'name', header: '성명', width: 12 },
+  { key: 'org', header: '기업명', width: 22 },
+  { key: 'dept', header: '소속/부서', width: 20 },
+  { key: 'position', header: '직급/직책', width: 16 },
   { key: 'email', header: '이메일', width: 28 },
-  { key: 'sessions', header: '희망 세션', width: 28 },
-  { key: 'teams', header: '관심 참가팀', width: 40 },
-  { key: 'matching', header: '비즈니스 매칭 희망', width: 18 },
-  { key: 'message', header: '남기실 말씀', width: 36 },
+  { key: 'phone', header: '연락처', width: 16 },
+  { key: 'sessions', header: '주요 담당 업무', width: 36 },
+  { key: 'teams', header: '관심 기술 분야', width: 40 },
+  { key: 'message', header: '발굴 중 기술/수요', width: 40 },
+  { key: 'matching', header: '수요기업 참여 관심', width: 30 },
   { key: 'consent', header: '개인정보 동의', width: 12 },
   { key: 'updatedAt', header: '수정일시', width: 20 },
 ];
@@ -35,6 +36,7 @@ const clean = (v, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) 
 export function parse(body, { requireConsent = true } = {}) {
   const data = {
     org: clean(body.org),
+    dept: clean(body.dept, 80),
     name: clean(body.name, 60),
     position: clean(body.position, 60),
     phone: clean(body.phone, 30),
@@ -47,14 +49,12 @@ export function parse(body, { requireConsent = true } = {}) {
   };
 
   const errors = {};
-  if (!data.org) errors.org = '소속을 입력해주세요.';
-  if (!data.name) errors.name = '성함을 입력해주세요.';
-  if (!data.position) errors.position = '직책을 입력해주세요.';
-  if (!/^[0-9+\-\s()]{9,}$/.test(data.phone)) errors.phone = '휴대폰 번호를 확인해주세요.';
+  if (!data.name) errors.name = '성명을 입력해주세요.';
+  if (!data.org) errors.org = '기업명을 입력해주세요.';
+  if (!data.position) errors.position = '직급/직책을 입력해주세요.';
+  if (!/^[0-9+\-\s()]{9,}$/.test(data.phone)) errors.phone = '연락처를 확인해주세요.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = '이메일 주소를 확인해주세요.';
-  if (event.sessions.length && !data.sessions.length) errors.sessions = '희망 세션을 선택해주세요.';
-  // 관리자 수정(requireConsent=false)은 이 질문이 생기기 전 응답도 고칠 수 있게 비워둬도 된다
-  if (requireConsent && event.matching?.length && !data.matching) errors.matching = '비즈니스 매칭 희망 여부를 선택해주세요.';
+  // 담당 업무·기술 분야·참여 관심은 선택 항목이라 필수 검증하지 않는다
   if (requireConsent && !data.consent) errors.consent = '개인정보 수집·이용에 동의해주세요.';
   return { data, errors: Object.keys(errors).length ? errors : null };
 }
