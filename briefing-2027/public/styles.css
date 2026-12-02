@@ -245,20 +245,24 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 
 /* timeline — stepped light trail like the key visual */
 .timeline { list-style: none; margin: 0 0 18px; padding: 0; position: relative; }
-.timeline::before {
+/* 세로선 = 어두운 트랙(::before, 항상) + 스크롤 따라 차오르며 환하게 빛나는 라인(::after) */
+.timeline::before, .timeline::after {
   content: '';
   position: absolute;
   left: 7px;
   top: 10px;
   bottom: 10px;
   width: 2px;
-  background: linear-gradient(180deg, var(--blue), var(--violet-2), rgba(224, 70, 63, 0));
-  box-shadow: 0 0 12px rgba(201, 168, 106, 0.8);
   transform-origin: top;
-  transform: scaleY(0);
-  transition: transform 1.8s var(--ease) 0.2s;
 }
-.is-in .timeline::before { transform: scaleY(1); }
+.timeline::before { background: linear-gradient(180deg, rgba(201, 168, 106, 0.2), rgba(224, 70, 63, 0.12)); }
+.timeline::after {
+  background: linear-gradient(180deg, var(--blue), var(--violet-2));
+  box-shadow: 0 0 10px rgba(201, 168, 106, 0.9), 0 0 24px rgba(224, 70, 63, 0.55);
+  transform: scaleY(0);
+  transition: transform 1.2s var(--ease);
+}
+.is-in .timeline::after { transform: scaleY(1); } /* 폴백(view 미지원) */
 .timeline li { position: relative; padding: 0 0 30px 40px; }
 .timeline li::before {
   content: '';
@@ -829,15 +833,49 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 .pill__val .rb { color: var(--violet-2); }
 @media (max-width: 760px) { .onday__grid { grid-template-columns: 1fr; } }
 
-/* ---------- 스크롤 리빌 스태거 (타임라인 · On the evening 카드) ---------- */
-/* 들어올 때 차례로 올라오고, 역스크롤로 벗어나면 다시 숨어 재생된다 */
-.timeline li, .pill { opacity: 0; translate: 0 26px; }
+/* ---------- 스크롤 리빌 (타임라인 · On the evening 카드) ---------- */
+/* 폴백: view() 미지원 브라우저는 is-in 토글 + 스태거로 한 번 올라온다 */
+.timeline li, .pill { opacity: 0; translate: 0 26px; transition: opacity 0.7s var(--ease), translate 0.7s var(--ease); }
 .is-in .timeline li, .is-in .pill { opacity: 1; translate: 0 0; }
-.timeline li { transition: opacity 0.7s var(--ease), translate 0.7s var(--ease); }
 .is-in .timeline li:nth-child(1), .is-in .pill:nth-child(1) { transition-delay: 0.1s; }
 .is-in .timeline li:nth-child(2), .is-in .pill:nth-child(2) { transition-delay: 0.24s; }
 .is-in .timeline li:nth-child(3), .is-in .pill:nth-child(3) { transition-delay: 0.38s; }
+
+/* 토스식 스크롤 스크럽: 지원 브라우저는 스크롤에 물려 인·아웃을 연속 재생(역스크롤 되감김) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes scrub-in-out {
+      entry 0% { opacity: 0; translate: 0 70px; }
+      entry 100%, exit 0% { opacity: 1; translate: 0 0; }
+      exit 100% { opacity: 0; translate: 0 -46px; }
+    }
+    /* 타임라인 항목: 들어올 때 아래→제자리로 떠오르고, 윗쪽으로 빠질 때 다시 올라가며 사라진다 */
+    .timeline li {
+      opacity: 0;
+      animation: scrub-in-out linear both;
+      animation-timeline: view();
+      transition: none;
+    }
+    /* 빛 라인: 스크롤에 따라 위에서 아래로 차오르며 점점 환해지고, 역스크롤로 줄며 어두워진다 */
+    @keyframes line-scrub {
+      entry 0% { transform: scaleY(0); opacity: 0.35; }
+      entry 100%, exit 0% { transform: scaleY(1); opacity: 1; }
+      exit 100% { transform: scaleY(0); opacity: 0.35; }
+    }
+    .timeline::after {
+      animation: line-scrub linear both;
+      animation-timeline: view();
+      transition: none;
+    }
+    /* On the evening 카드: 스크롤에 물려 떠오르고, 빠질 때 가라앉는다 */
+    .pill {
+      opacity: 0;
+      animation: scrub-in-out linear both;
+      animation-timeline: view();
+    }
+  }
+}
 /* 모션 최소화 설정: 리빌 끄고 항상 보이게(사라지지 않게) */
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .timeline li, .pill { opacity: 1 !important; transform: none !important; translate: none !important; }
+  .reveal, .timeline li, .pill { opacity: 1 !important; transform: none !important; translate: none !important; animation: none !important; }
 }
