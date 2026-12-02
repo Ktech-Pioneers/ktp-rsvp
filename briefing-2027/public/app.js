@@ -11,7 +11,7 @@ function fill() {
   $('#heroTitle').textContent = event.titleKo || event.title;
   if ($('#heroInvitation')) $('#heroInvitation').innerHTML = event.invitation.join(' <br />');
   $('#heroDate').innerHTML = event.date
-    ? `${event.date}${event.dateDay ? `<small>(${event.dateDay})</small>` : ''}${event.time ? ` ${event.time}` : ''}`
+    ? `${event.date}${event.dateDay ? `<small>(${event.dateDay})</small>` : ''}${event.time ? `<span class="hero__time">${event.time}</span>` : ''}`
     : `DATE ${TBD}`;
   $('#heroVenue').textContent = event.venue || TBD;
   if ($('#heroAddr')) $('#heroAddr').textContent = event.address || '';
@@ -455,12 +455,12 @@ function finishIntro() {
 if (reduced || location.hash) {
   finishIntro();
 } else {
-  tween(orb.state, 'glow', 1, 900, 150);
-  tween(orb.state, 'open', 1, 2200, 700, (x) => 1 - Math.pow(1 - x, 4));
-  [[350, 'step-1'], [1000, 'step-2'], [1700, 'step-3'], [2200, 'step-4'], [2600, 'step-5'], [3000, 'is-ready']].forEach(
+  tween(orb.state, 'glow', 1, 600, 80);
+  tween(orb.state, 'open', 1, 1200, 300, (x) => 1 - Math.pow(1 - x, 4));
+  [[120, 'step-1'], [360, 'step-2'], [660, 'step-3'], [940, 'step-4'], [1200, 'step-5'], [1450, 'is-ready']].forEach(
     ([ms, cls]) => timers.push(setTimeout(() => document.body.classList.add(cls), ms)),
   );
-  timers.push(setTimeout(() => document.body.classList.remove('is-intro'), 3000));
+  timers.push(setTimeout(() => document.body.classList.remove('is-intro'), 1450));
   $('#skipIntro').addEventListener('click', finishIntro);
   hero.addEventListener('wheel', finishIntro, { once: true, passive: true });
   hero.addEventListener('touchmove', finishIntro, { once: true, passive: true });
