@@ -165,7 +165,7 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 }
 .hero__when strong { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 4vw, 34px); letter-spacing: 0.02em; }
 .hero__when strong small { font-size: 0.55em; margin-left: 4px; color: var(--ink-2); }
-.hero__time { display: block; margin-top: 4px; }
+.hero__when strong .hero__time { display: block; margin-top: 4px; font: inherit; color: inherit; letter-spacing: inherit; }
 .hero__when span { display: block; margin-top: 6px; font-size: clamp(15px, 2vw, 19px); font-weight: 600; color: var(--ink-2); }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 @media (max-width: 420px) { .hero__cta { flex-direction: column; width: min(320px, 100%); } .hero__cta .btn { width: 100%; } }
