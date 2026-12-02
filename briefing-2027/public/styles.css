@@ -116,7 +116,7 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 .horizon {
   position: absolute;
   left: 50%;
-  bottom: -62vw;
+  bottom: -52vw;
   width: 140vw;
   height: 80vw;
   transform: translateX(-50%);
@@ -277,13 +277,14 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .timeline > li::before {
   content: '';
   position: absolute;
-  left: 1px;
-  top: 6px;
-  width: 14px;
-  height: 14px;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 38%, #fff 0%, #ffe7bd 45%, #e0463f 100%);
-  box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.2), 0 0 16px 3px rgba(224, 70, 63, 0.6), 0 0 30px 8px rgba(201, 168, 106, 0.45);
+  /* 선과 섞이지 않게 또렷한 흰–크림–골드 구슬 */
+  background: radial-gradient(circle at 50% 40%, #fff 0%, #fff1d6 48%, #f2b14e 100%);
+  box-shadow: 0 0 0 3px rgba(10, 6, 6, 0.9), 0 0 0 4px rgba(201, 168, 106, 0.3), 0 0 16px 3px rgba(224, 70, 63, 0.55), 0 0 30px 8px rgba(201, 168, 106, 0.4);
   animation: dot-pulse 2.8s ease-in-out infinite;
   z-index: 3;
 }
@@ -291,10 +292,10 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .timeline > li::after {
   content: '';
   position: absolute;
-  left: 1px;
-  top: 6px;
-  width: 14px;
-  height: 14px;
+  left: 0;
+  top: 5px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   border: 1px solid rgba(201, 168, 106, 0.7);
   animation: dot-ring 2.8s ease-out infinite;
