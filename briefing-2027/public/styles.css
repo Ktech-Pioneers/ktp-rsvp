@@ -761,6 +761,38 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
    (키비주얼 orb·horizon·레드골드 스킨 위에 가볍게 얹는다)
    ===================================================================== */
 .hero__inner, .hero__bottom { position: relative; z-index: 2; }
+
+/* 축제 보케(빛망울) — 오늘의 구글 두들 느낌. 콘텐츠(z2) 뒤에서 크고 밝게 떠다니며 반짝인다 */
+.bokeh { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+/* 가운데(워드마크 자리)는 살짝 어둡게 깔아 글자 대비 확보, 가장자리 보케는 밝게 */
+.bokeh::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(58% 42% at 50% 46%, rgba(10, 6, 6, 0.6), transparent 72%);
+}
+.bokeh__dot {
+  --size: calc(var(--s) * 1.45);
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  border-radius: 50%;
+  /* 밝은 코어 → 색 → 투명. 두들의 defocus 빛망울 질감 */
+  background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 26%, transparent 70%);
+  opacity: 0;
+  filter: blur(1px);
+}
+.is-ready .bokeh__dot {
+  animation: bokeh-glow var(--t, 12s) ease-in-out var(--d, 0s) infinite,
+    bokeh-drift calc(var(--t, 12s) * 1.7) ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes bokeh-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.82; } }
+@keyframes bokeh-drift { from { translate: 0 0; } to { translate: var(--dx, 8px) var(--dy, -12px); } }
+@media (prefers-reduced-motion: reduce) { .bokeh__dot { animation: none !important; opacity: 0.55 !important; } }
+
 .xmas { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 .xmas__warm {
   position: absolute; inset: 0;
