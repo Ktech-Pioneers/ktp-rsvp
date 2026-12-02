@@ -404,10 +404,20 @@ if (reduced || location.hash) {
   hero.addEventListener('touchmove', finishIntro, { once: true, passive: true });
 }
 
-// reveal on scroll
+// reveal on scroll — 들어올 때 나타나고 역스크롤로 벗어나면 다시 숨어 재생된다(토스 느낌)
+const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io = new IntersectionObserver(
-  (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))),
-  { threshold: 0.12 },
+  (entries) =>
+    entries.forEach((e) => {
+      if (prefersReduced) {
+        // 모션 최소화 설정: 한 번만 보이고 다시 숨기지 않는다
+        e.target.classList.add('is-in');
+        io.unobserve(e.target);
+        return;
+      }
+      e.target.classList.toggle('is-in', e.isIntersecting);
+    }),
+  { threshold: 0.14, rootMargin: '0px 0px -8% 0px' },
 );
 document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 

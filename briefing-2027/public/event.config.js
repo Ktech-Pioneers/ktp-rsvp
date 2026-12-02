@@ -26,14 +26,14 @@ export default {
   date: '2026.12.23',
   dateDay: 'WED',
   dateKo: '2026년 12월 23일(수)',
-  time: '오후 2시 – 5시',
+  time: '14:00 – 17:00',
   venue: '서울신라호텔 오키드룸',
   venueKo: '',
   address: '',
   deadline: '', // 예: '2026년 12월 19일(금)'. 비워두면 "추후 안내".
 
   // 프로그램 타임라인. [{ time, en, ko, note }] — 비워두면 섹션은 제목만 보인다.
-  programDate: '2026년 12월 23일(수) 오후 2시 – 5시',
+  programDate: '2026년 12월 23일(수) 14:00 – 17:00',
   program: [
     { time: '1부', en: 'Networking', ko: '참가자 네트워킹 이벤트', note: '가볍게 인사를 나누며 저녁을 여는 시간입니다.' },
     { time: '2부', en: 'Business Briefing', ko: '2027 사업설명회', note: 'K-테크 파이오니어즈가 준비한 내년의 방향을 전합니다.' },
@@ -59,6 +59,7 @@ export default {
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/showcase/k-tech-pioneers/' },
     { label: 'Instagram', href: 'https://www.instagram.com/ktechpioneers/' },
+    { label: 'Homepage', href: 'https://ktechpioneers.com/' },
   ],
 
   // true 로 바꾸면 신청이 마감되고 폼 대신 마감 안내가 보인다.
