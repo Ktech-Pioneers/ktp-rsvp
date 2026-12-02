@@ -116,7 +116,7 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 .horizon {
   position: absolute;
   left: 50%;
-  bottom: -52vw;
+  bottom: -60vw;
   width: 140vw;
   height: 80vw;
   transform: translateX(-50%);
