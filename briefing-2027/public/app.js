@@ -366,16 +366,17 @@ function buildBokeh(el) {
     '#e0463f', '#ff6b5a', '#c9a86a', '#e4d0a0', '#f2c14e', '#ffd76b',
     '#4fae7a', '#36c08a', '#3fa6b5', '#4f8fe0', '#6b8fd6', '#c86bd0', '#e86aa6', '#e8974a',
   ];
-  const n = reduced ? 28 : 54;
+  const n = reduced ? 20 : 38;
   let seed = 20261202; // 매번 같은 배치
   const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
   let html = '';
   for (let i = 0; i < n; i++) {
     const x = (rnd() * 100).toFixed(1);
-    const y = (rnd() * 100).toFixed(1);
+    // 타이틀 영역(상단)에만 작게 모으고, 아래쪽은 원래 별·호라이즌을 유지한다
+    const y = (3 + rnd() * 47).toFixed(1);
     const big = rnd();
-    const s = Math.round(14 + big * big * 130); // 대부분 작고 가끔 크게
-    const blur = (0.4 + (s / 150) * 5).toFixed(1); // 클수록 흐릿
+    const s = Math.round(8 + big * big * 56); // 구글 두들처럼 대부분 작게
+    const blur = (0.3 + (s / 120) * 4).toFixed(1); // 클수록 흐릿
     const c = colors[Math.floor(rnd() * colors.length)];
     const d = (rnd() * 9).toFixed(1);
     const t = (8 + rnd() * 10).toFixed(1);

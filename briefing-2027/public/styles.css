@@ -248,7 +248,7 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
 .note { font-size: 13px !important; color: var(--ink-3) !important; }
 
 /* timeline — stepped light trail like the key visual */
-.timeline { list-style: none; margin: 0 0 18px; padding: 0; position: relative; }
+.timeline { list-style: none; margin: 0 0 18px; padding: 0; position: relative; isolation: isolate; }
 /* 세로선 = 어두운 트랙(::before) + 항상 꽉 찬 빛 라인에 빛이 위→아래로 흐른다(::after) */
 .timeline::before, .timeline::after {
   content: '';
@@ -259,8 +259,9 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
   width: 2px;
   border-radius: 2px;
 }
-.timeline::before { background: linear-gradient(180deg, rgba(201, 168, 106, 0.22), rgba(224, 70, 63, 0.14)); }
+.timeline::before { z-index: 0; background: linear-gradient(180deg, rgba(201, 168, 106, 0.22), rgba(224, 70, 63, 0.14)); }
 .timeline::after {
+  z-index: 1;
   background:
     linear-gradient(180deg, rgba(255, 246, 224, 0) 0%, rgba(255, 246, 224, 0.95) 50%, rgba(255, 246, 224, 0) 100%) 0 -48px / 100% 48px no-repeat,
     linear-gradient(180deg, var(--blue), var(--violet-2));
@@ -284,7 +285,7 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
   background: radial-gradient(circle at 50% 38%, #fff 0%, #ffe7bd 45%, #e0463f 100%);
   box-shadow: 0 0 0 3px rgba(201, 168, 106, 0.2), 0 0 16px 3px rgba(224, 70, 63, 0.6), 0 0 30px 8px rgba(201, 168, 106, 0.45);
   animation: dot-pulse 2.8s ease-in-out infinite;
-  z-index: 1;
+  z-index: 3;
 }
 /* 퍼지는 빛 고리 */
 .timeline > li::after {
@@ -297,6 +298,7 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
   border-radius: 50%;
   border: 1px solid rgba(201, 168, 106, 0.7);
   animation: dot-ring 2.8s ease-out infinite;
+  z-index: 2;
 }
 .timeline > li:nth-child(2)::before, .timeline > li:nth-child(2)::after { animation-delay: 1.4s; }
 @keyframes dot-pulse {
