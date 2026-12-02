@@ -56,6 +56,8 @@ function fill() {
         (p) =>
           `<li><time>${p.time}</time><strong>${p.ko}</strong>${
             p.en ? `<span class="en">${p.en}</span>` : ''
+          }${
+            p.items?.length ? `<ul class="tl-items">${p.items.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''
           }${p.note ? `<span class="tl-note">${p.note}</span>` : ''}</li>`
       )
       .join('');
@@ -389,7 +391,7 @@ function buildBokeh(el) {
 // 스크롤 진행도에 물려 매 프레임 opacity·translate를 지정한다. 들어오면 떠오르고, 역스크롤하면 되감긴다.
 function setupScrub() {
   if (reduced) return; // 모션 최소화면 CSS가 항상 보이게 둔다
-  const items = [...document.querySelectorAll('.timeline li, .pill')];
+  const items = [...document.querySelectorAll('.timeline > li, .pill')];
   const timeline = $('.timeline');
   if (!items.length && !timeline) return;
   const smooth = (x) => x * x * (3 - 2 * x);

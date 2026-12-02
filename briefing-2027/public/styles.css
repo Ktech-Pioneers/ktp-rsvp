@@ -158,6 +158,8 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 .hero__when span { display: block; margin-top: 6px; font-size: clamp(15px, 2vw, 19px); font-weight: 600; color: var(--ink-2); }
 .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 @media (max-width: 420px) { .hero__cta { flex-direction: column; width: min(320px, 100%); } .hero__cta .btn { width: 100%; } }
+.hero__notes { margin: 6px auto 0; max-width: 560px; display: flex; flex-direction: column; gap: 4px; font-size: clamp(11px, 1.4vw, 12.5px); line-height: 1.5; color: var(--ink-3); text-wrap: pretty; }
+.hero__notes span { display: block; }
 .skip {
   position: absolute;
   right: 20px;
@@ -265,8 +267,8 @@ main > section { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
   transform: scaleY(var(--fill, 0));
   opacity: calc(0.28 + var(--fill, 0) * 0.72);
 }
-.timeline li { position: relative; padding: 0 0 30px 40px; }
-.timeline li::before {
+.timeline > li { position: relative; padding: 0 0 30px 40px; }
+.timeline > li::before {
   content: '';
   position: absolute;
   left: 2px;
@@ -873,9 +875,13 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 /* ---------- 스크롤 스크럽 (타임라인 · On the evening 카드) ---------- */
 /* app.js(setupScrub)가 스크롤 진행도로 매 프레임 opacity·translate를 지정한다.
    스크롤에 물려 떠오르고, 역스크롤하면 그대로 되감긴다(토스 느낌). */
-.timeline li, .pill { opacity: 0; translate: 0 46px; will-change: opacity, transform; }
+.timeline > li, .pill { opacity: 0; translate: 0 46px; will-change: opacity, transform; }
+/* 타임라인 세부 항목(1·2부 하위 리스트) */
+.tl-items { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tl-items li { position: relative; padding-left: 15px; font-size: 14.5px; line-height: 1.45; color: var(--ink-2); }
+.tl-items li::before { content: ''; position: absolute; left: 1px; top: 0.6em; width: 4px; height: 4px; border-radius: 50%; background: var(--blue); }
 /* 모션 최소화 설정: 스크럽 끄고 항상 보이게 */
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .timeline li, .pill { opacity: 1 !important; transform: none !important; translate: none !important; }
+  .reveal, .timeline > li, .pill { opacity: 1 !important; transform: none !important; translate: none !important; }
   .timeline::after { transform: scaleY(1) !important; opacity: 1 !important; }
 }
