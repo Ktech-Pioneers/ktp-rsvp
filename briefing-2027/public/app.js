@@ -47,6 +47,8 @@ function fill() {
       .map(
         (p) =>
           `<li><time>${p.time}</time><strong>${p.ko}</strong>${
+            p.clock ? `<span class="tl-clock">${p.clock}</span>` : ''
+          }${
             p.en ? `<span class="en">${p.en}</span>` : ''
           }${
             p.items?.length ? `<ul class="tl-items">${p.items.map((it) => `<li>${it}</li>`).join('')}</ul>` : ''
