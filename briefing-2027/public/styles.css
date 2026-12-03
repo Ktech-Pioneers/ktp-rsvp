@@ -992,3 +992,9 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 
 /* PC: 초대문구와 일시·장소 사이를 넉넉히 띄운다 */
 @media (min-width: 761px) and (min-height: 761px) { .hero { gap: 140px; } }
+
+/* 히어로 일시·장소: 날짜–시간, 장소–주소를 한 덩어리로 붙인다 */
+.hero__when strong { line-height: 1.15; }
+.hero__when strong .hero__time { margin-top: 2px; line-height: 1.3; }
+#heroVenue { margin-top: 14px; line-height: 1.3; }
+.hero__when .hero__addr { margin-top: 2px; line-height: 1.35; }
