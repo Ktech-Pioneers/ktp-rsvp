@@ -115,21 +115,6 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 }
 .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; z-index: -1; background: linear-gradient(transparent, #000); pointer-events: none; }
 #orb { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-.horizon {
-  position: absolute;
-  left: 50%;
-  bottom: -60vw;
-  width: 140vw;
-  height: 80vw;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  z-index: -1;
-  background: radial-gradient(closest-side, rgba(14, 8, 8, 1) 92%, transparent 100%);
-  box-shadow: 0 -30px 120px -20px rgba(224, 70, 63, 0.45), inset 0 30px 60px -30px rgba(224, 110, 90, 0.5);
-  opacity: 0;
-  transition: opacity 2s var(--ease) 1.4s;
-}
-.is-ready .horizon { opacity: 1; }
 .hero__inner { text-align: center; max-width: 760px; margin: 0 auto; }
 .hero__invite { display: inline-flex; margin: 0 0 28px; }
 .hero__invite i { width: 36px; height: 1px; background: linear-gradient(90deg, transparent, var(--violet-2), transparent); }
@@ -149,14 +134,15 @@ a, button, label { -webkit-tap-highlight-color: transparent; }
 }
 .hero__lead {
   margin: clamp(22px, 3vw, 30px) auto 0;
-  max-width: 760px;
-  color: #fff;
+  max-width: 960px;
+  color: #efe5d4;
+  font-weight: 400;
   font-size: clamp(17.05px, 2.31vw, 20.57px);
   line-height: 1.75;
   text-wrap: pretty;
   word-break: keep-all;
 }
-.hero__lead b { color: var(--cta-orange); font-weight: 700; }
+.hero__lead b { color: inherit; font-weight: 700; }
 .hero__addr { display: block; margin-top: 3px; font-size: clamp(12px, 1.4vw, 14px); font-weight: 500; color: var(--ink-3); }
 .hero__bottom {
   display: flex;
@@ -602,7 +588,6 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
   .info__item { padding: 22px; }
   .block { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
-  .horizon { bottom: -100vw; height: 130vw; width: 200vw; }
 }
 
 @media (max-width: 760px) {
@@ -1004,3 +989,31 @@ input:focus, textarea:focus { border-color: var(--violet-2); background: rgba(22
 .hero__when strong { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 10px; font-size: clamp(22px, 3vw, 28px); }
 .hero__when strong small { margin-left: -6px; }
 .hero__when strong .hero__time { display: inline; margin: 0; font-size: inherit; }
+
+/* Figma 1302:4 원본 트리 — 초대 문구 아래, 일시 위 */
+.hero { justify-content: center; gap: 28px; padding-top: clamp(48px, 6vh, 72px); }
+.hero__tree { position: relative; z-index: 2; width: min(400px, 100%); margin: -10px auto -24px; flex: none; }
+#heroTree { display: block; width: 100%; height: auto; overflow: visible; }
+.hero__tree::before { content: ''; position: absolute; z-index: -1; inset: -15% -35%; pointer-events: none; background: radial-gradient(ellipse, rgba(88, 16, 26, .3), transparent 68%); }
+.hero__when strong .hero__time { color: #e7c98f; }
+@media (max-width: 760px) {
+  .hero { gap: 24px; }
+  .hero__tree { width: min(340px, 100%); margin-top: -8px; margin-bottom: -20px; }
+  .hero__lead { font-size: clamp(16px, 2.31vw, 20.57px); line-height: 1.8; }
+}
+
+/* 트리가 꼭대기부터 아래로 길게 펼쳐진다. */
+.hero__tree { width: min(470px, 100%); margin-top: 0; margin-bottom: -14px; }
+#heroTree { height: clamp(380px, 48vw, 460px); }
+.is-ready #heroTree { animation: tree-unfold 3.6s cubic-bezier(.2,.65,.3,1) both; }
+@keyframes tree-unfold {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0 0 0); }
+}
+@media (max-width: 760px) {
+  .hero__tree { width: min(380px, 100%); margin-top: 0; margin-bottom: -12px; }
+  #heroTree { height: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-ready #heroTree { animation: none; clip-path: none; }
+}

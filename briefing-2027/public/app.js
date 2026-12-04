@@ -1,3 +1,4 @@
+import { createHeroTree } from '/hero-tree.js';
 import event from '/event.config.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -421,6 +422,7 @@ fill();
 buildBokeh($('.bokeh'));
 setupScrub();
 const orb = createOrb($('#orb'));
+const heroTree = createHeroTree($('#heroTree'));
 const stars = createStars($('#stars'));
 const warp = createWarp($('#warp'));
 let heroVisible = true;
@@ -432,7 +434,10 @@ new IntersectionObserver(([e]) => (heroVisible = e.isIntersecting)).observe($('.
 function loop(t) {
   runTweens(t);
   stars.frame(t);
-  if (heroVisible && !welcomeOpen) orb.frame(t);
+  if (heroVisible && !welcomeOpen && !document.hidden) {
+    orb.frame(t);
+    heroTree.frame(t);
+  }
   if (welcomeOpen) {
     warp.frame(t);
     welcomeOrb?.frame(t);

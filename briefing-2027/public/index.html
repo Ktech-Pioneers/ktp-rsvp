@@ -18,14 +18,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=panchang@500,600,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
-  <link rel="stylesheet" href="/styles.css?v=45" />
+  <link rel="stylesheet" href="/styles.css?v=46" />
 </head>
 <body class="is-intro">
   <canvas id="stars" aria-hidden="true"></canvas>
 
   <!-- ===== HERO ===== -->
   <header class="hero" id="top">
-    <div class="horizon" aria-hidden="true"></div>
 
     <!-- 축제 보케(빛망울) 배경 — 오늘의 구글 두들 느낌. 점은 app.js(buildBokeh)가 촘촘히 채운다 -->
     <div class="bokeh" aria-hidden="true"></div>
@@ -69,12 +68,18 @@
       </h1>
     </div>
 
-    <div class="hero__when" data-step="4">
-        <strong id="heroDate"></strong>
-        <span id="heroVenue"></span>
-        <span class="hero__addr" id="heroAddr"></span>
-      </div>
-    <p class="hero__lead" data-step="5" id="heroInvitation"></p>
+    <p class="hero__lead" data-step="4" id="heroInvitation"></p>
+
+    <div class="hero__tree" data-step="5" aria-hidden="true">
+      <svg id="heroTree" preserveAspectRatio="none" viewBox="330 740 760 630" width="760" height="630" focusable="false">
+        <image href="/assets/hero-tree.svg" width="1414" height="2000" />
+      </svg>
+    </div>
+    <div class="hero__when" data-step="5">
+      <strong id="heroDate"></strong>
+      <span id="heroVenue"></span>
+      <span class="hero__addr" id="heroAddr"></span>
+    </div>
 
     <div class="hero__bottom" data-step="5">
       <div class="hero__cta">
@@ -88,7 +93,7 @@
       </div>
       <p class="hero__notes">
         <span>※ 초청 대상 : 국내 대·중견기업 및 테크기업, 유관기관, 투자사</span>
-        <span>※ 한정된 행사 공간으로 인해 모든 분을 모시기 어려운 점 너른 양해 부탁드립니다. 참가 신청은 선착순으로 마감되며, 기업·기관별 최대 2인까지 신청 가능합니다.</span>
+        <span>※ 한정된 행사 공간으로 인해 모든 분을 모시기 어려운 점 너른 양해 부탁드립니다.<br />참가 신청은 선착순으로 마감되며, 기업·기관별 최대 2인까지 신청 가능합니다.</span>
       </p>
     </div>
 
@@ -276,6 +281,6 @@
     </div>
   </div>
 
-  <script type="module" src="/app.js?v=25"></script>
+  <script type="module" src="/app.js?v=26"></script>
 </body>
 </html>
